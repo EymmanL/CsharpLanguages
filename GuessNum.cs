@@ -1,4 +1,10 @@
-Random random = new Random();
+using System;
+
+class GuessNum
+{
+    static void Main()
+    {
+        Random random = new Random();
 int secretNumber = random.Next(1, 101);
 int guesses = 0;
 
@@ -29,5 +35,7 @@ while (true)
     {
         Console.WriteLine($"You got it in {guesses} guesses!");
         break;
+    }
+}
     }
 }

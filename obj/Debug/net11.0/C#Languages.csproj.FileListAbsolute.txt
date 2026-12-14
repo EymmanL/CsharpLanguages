@@ -1,0 +1,17 @@
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.AssemblyInfoInputs.cache
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.AssemblyInfo.cs
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.csproj.CoreCompileInputs.cache
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.sourcelink.json
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\bin\Debug\net11.0\C#Languages.exe
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\bin\Debug\net11.0\C#Languages.deps.json
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\bin\Debug\net11.0\C#Languages.runtimeconfig.json
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\bin\Debug\net11.0\C#Languages.runtimeconfig.dev.json
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\bin\Debug\net11.0\C#Languages.dll
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\bin\Debug\net11.0\C#Languages.pdb
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.dll
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\refint\C#Languages.dll
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.pdb
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Languages.genruntimeconfig.cache
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\ref\C#Languages.dll
+C:\Users\emman\OneDrive\Documents\GitHub\C#Languages\obj\Debug\net11.0\C#Langua.6E9E2698.Up2Date
