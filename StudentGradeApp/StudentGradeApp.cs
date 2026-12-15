@@ -59,7 +59,7 @@ while(true)
 
 static double GetGrade(string subject)
 {
-    Console.Write($"{subject} grade (0-100): ");
+    Console.Write($"{subject} grade: ");
     
     double grade = Console.ReadLine() is string input && double.TryParse(input, out double parsedGrade) ? parsedGrade : -1;
 
