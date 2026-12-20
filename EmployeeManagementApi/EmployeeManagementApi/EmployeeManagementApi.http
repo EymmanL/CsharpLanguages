@@ -1,4 +1,4 @@
-@EmployeeManagementApi_HostAddress = http://localhost:5293
+@EmployeeManagementApi_HostAddress = http://localhost:7195
 
 GET {{EmployeeManagementApi_HostAddress}}/openapi/v1.json
 Accept: application/json
@@ -8,4 +8,11 @@ Accept: application/json
 GET {{EmployeeManagementApi_HostAddress}}/weatherforecast/
 Accept: application/json
 
-###
+### Create Employee
+POST https://localhost:7195/employee
+Content-Type: application/json
+{
+  "id": 3,
+  "name": "Juan",
+  "lastName": "Dela Cruz"
+}

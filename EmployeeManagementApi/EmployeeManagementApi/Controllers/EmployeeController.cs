@@ -6,32 +6,51 @@ namespace EmployeeManagementApi.Controllers
     [Route("[controller]")]
     public class EmployeeController : ControllerBase
     {
+        private static readonly List<Employee> employees =
+        [
+            new Employee(1, "Emman", "Lazo"),
+            new Employee(2, "Rona Mae", "Corcino")
+        ];
+
+        [HttpPost]
+        public IActionResult Create([FromBody] Employee employee)
+        {
+            employees.Add(employee);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = employee.Id },
+                employee
+            );
+        }
+
         [HttpGet]
         public IActionResult Get()
         {
-            return Ok(new[]
+            if (employees.Count == 0)
             {
-                new
-                {
-                    Id = 1,
-                    Name = "Emmanuel"
-                },
-                new
-                {
-                    Id = 2,
-                    Name = "Juan"
-                }
-            });
+                return NotFound("No employees found.");
+            }
+            else
+            {
+                return Ok(employees);
+            }
+
         }
 
         [HttpGet("{id}")]
         public IActionResult GetById(int id)
         {
-            return Ok(new
+            Employee? employee = employees.FirstOrDefault(e => e.Id == id);
+
+            if (employee is null)
             {
-                Id = id,
-                Name = $"Employee {id}"
-            });
+                return NotFound($"Employee with ID {id} not found.");
+            }
+
+            return Ok(employee);
         }
+
+        public record Employee(int Id, string Name, string LastName);
     }
 }
