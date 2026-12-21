@@ -16,3 +16,35 @@ Content-Type: application/json
   "name": "Juan",
   "lastName": "Dela Cruz"
 }
+
+###
+PUT https://localhost:7195/employee/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Rona Mae",
+  "lastName": "Updated"
+}
+
+###
+DELETE https://localhost:7195/employee/2
+
+### Test Duplicate Employee
+POST https://localhost:7195/employee
+Content-Type: application/json
+{
+  "id": 1,
+  "name": "Juan",
+  "lastName": "Dela Cruz"
+}
+
+### Invalid Employee Test
+POST https://localhost:7195/employee
+Content-Type: application/json
+
+{
+  "id": -1,
+  "name": "",
+  "lastName": ""
+}
