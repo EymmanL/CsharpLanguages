@@ -1,3 +1,4 @@
+using EmployeeManagementApi.Services;
 
 namespace EmployeeManagementApi
 {
@@ -10,6 +11,7 @@ namespace EmployeeManagementApi
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddSingleton<EmployeeService>();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 

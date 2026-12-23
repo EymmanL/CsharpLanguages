@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using EmployeeManagementApi.Models;
+using EmployeeManagementApi.Services;
+
 namespace EmployeeManagementApi.Controllers
 {
     [ApiController]
@@ -35,14 +37,12 @@ namespace EmployeeManagementApi.Controllers
                 return BadRequest("Employee last name cannot be empty.");
             }
 
-            bool exists = employees.Any(e => e.Id == employee.Id);
+            bool added = _service.Add(employee);
 
-            if (exists)
+            if (!added)
             {
                 return Conflict($"Employee with ID {employee.Id} already exists.");
             }
-
-            employees.Add(employee);
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -55,14 +55,19 @@ namespace EmployeeManagementApi.Controllers
         public IActionResult Get()
         {
             _logger.LogInformation("GET employees endpoint called.");
-            return Ok(employees);
+
+            return Ok(_service.GetAll());
         }
 
 
         [HttpGet("{id}")]
         public IActionResult GetById(int id)
         {
-            Employee? employee = employees.FirstOrDefault(e => e.Id == id);
+            Employee? employee = _service.GetById(id);
+            //instead of using the following code in the controller, we can use the service to get the employee by ID
+            //Employee? employee = employees.FirstOrDefault(e => e.Id == id);
+
+
 
             if (employee is null)
             {
@@ -75,42 +80,68 @@ namespace EmployeeManagementApi.Controllers
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] Employee updatedEmployee)
         {
-            int index = employees.FindIndex(e => e.Id == id);
+            Employee? updated = _service.Update(id, updatedEmployee);
 
-            if (index == -1)
+            if (updated is null)
             {
                 return NotFound($"Employee with ID {id} not found.");
             }
 
-            updatedEmployee.Id = id;
-            employees[index] = updatedEmployee;
-            //employees[index] = updatedEmployee with { Id = id };
-
-            return Ok(employees[index]);
+            return Ok(updated);
         }
 
 
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            int index = employees.FindIndex(e => e.Id == id);
+            bool deleted = _service.Delete(id);
 
-            if (index == -1)
+            if (!deleted)
             {
                 return NotFound($"Employee with ID {id} not found.");
             }
 
-            employees.RemoveAt(index);
-
             return Ok();
         }
 
-        private readonly ILogger<EmployeeController> _logger;
 
-        public EmployeeController(ILogger<EmployeeController> logger)
+        private readonly ILogger<EmployeeController> _logger;
+        private readonly EmployeeService _service;
+
+        public EmployeeController(
+            ILogger<EmployeeController> logger,
+            EmployeeService service)
         {
             _logger = logger;
+            _service = service;
         }
+
+
+
+        [HttpGet("search")]
+        public IActionResult Search(
+            [FromQuery] string? name,
+            [FromQuery] string? lastName)
+        {
+            var results = _service.GetAll().AsEnumerable();
+
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                results = results.Where(e =>
+                    e.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(lastName))
+            {
+                results = results.Where(e =>
+                    e.LastName.Contains(lastName, StringComparison.OrdinalIgnoreCase));
+            }
+
+            return Ok(results.ToList());
+        }
+
+
+
 
         //public record Employee(int Id, string Name, string LastName);
     }
