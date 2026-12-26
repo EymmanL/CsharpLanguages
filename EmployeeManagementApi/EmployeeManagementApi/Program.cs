@@ -1,5 +1,6 @@
 using EmployeeManagementApi.Services;
-
+using Microsoft.EntityFrameworkCore;
+using EmployeeManagementApi.Data;
 namespace EmployeeManagementApi
 {
     public class Program
@@ -11,6 +12,11 @@ namespace EmployeeManagementApi
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
             builder.Services.AddSingleton<EmployeeService>();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
