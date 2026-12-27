@@ -48,3 +48,13 @@ Content-Type: application/json
   "name": "",
   "lastName": ""
 }
+
+### Create Employee in SQL Server
+
+POST https://localhost:7195/employee
+Content-Type: application/json
+
+{
+  "name": "Emman",
+  "lastName": "Lazo"
+}

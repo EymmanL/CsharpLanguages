@@ -1,59 +1,69 @@
 ﻿using EmployeeManagementApi.Models;
+using EmployeeManagementApi.Data;
 
 namespace EmployeeManagementApi.Services
 {
     public class EmployeeService
     {
-        private readonly List<Employee> _employees =
-        [
-            new Employee { Id = 1, Name = "Emman", LastName = "Lazo" },
-            new Employee { Id = 2, Name = "Rona Mae", LastName = "Corcino" }
-        ];
+        private readonly AppDbContext _context;
+
+        public EmployeeService(AppDbContext context)
+        {
+            _context = context;
+        }
 
         public List<Employee> GetAll()
         {
-            return _employees;
+            return _context.Employees.ToList();
         }
+
         public Employee? GetById(int id)
         {
-            return _employees.FirstOrDefault(e => e.Id == id);
+            return _context.Employees.FirstOrDefault(e => e.Id == id);
         }
 
         public bool Add(Employee employee)
         {
-            if (_employees.Any(e => e.Id == employee.Id))
-            {
-                return false;
-            }
+            _context.Employees.Add(employee);
+            _context.SaveChanges();
 
-            _employees.Add(employee);
             return true;
         }
+
+
         public Employee? Update(int id, Employee updatedEmployee)
         {
-            int index = _employees.FindIndex(e => e.Id == id);
+            Employee? employee = _context.Employees
+                .FirstOrDefault(e => e.Id == id);
 
-            if (index == -1)
+            if (employee is null)
             {
                 return null;
             }
 
-            updatedEmployee.Id = id;
-            _employees[index] = updatedEmployee;
+            employee.Name = updatedEmployee.Name;
+            employee.LastName = updatedEmployee.LastName;
 
-            return _employees[index];
+            _context.SaveChanges();
+
+            return employee;
         }
+
+
 
         public bool Delete(int id)
         {
-            int index = _employees.FindIndex(e => e.Id == id);
+            Employee? employee = _context.Employees
+                .FirstOrDefault(e => e.Id == id);
 
-            if (index == -1)
+            if (employee is null)
             {
                 return false;
             }
 
-            _employees.RemoveAt(index);
+            _context.Employees.Remove(employee);
+            _context.SaveChanges();
+
             return true;
         }
 

@@ -22,10 +22,6 @@ namespace EmployeeManagementApi.Controllers
         [HttpPost]
         public IActionResult Create([FromBody] Employee employee)
         {
-            if (employee.Id <= 0)
-            {
-                return BadRequest("Employee ID must be greater than 0.");
-            }
 
             if (string.IsNullOrWhiteSpace(employee.Name))
             {

@@ -17,7 +17,7 @@ namespace EmployeeManagementApi
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
-            builder.Services.AddSingleton<EmployeeService>();
+            builder.Services.AddScoped<EmployeeService>();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
