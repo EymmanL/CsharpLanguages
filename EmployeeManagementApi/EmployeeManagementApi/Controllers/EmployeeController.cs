@@ -20,7 +20,7 @@ namespace EmployeeManagementApi.Controllers
         ];
 
         [HttpPost]
-        public IActionResult Create([FromBody] Employee employee)
+        public async Task<IActionResult> Create([FromBody] Employee employee)
         {
 
             if (string.IsNullOrWhiteSpace(employee.Name))
@@ -33,7 +33,7 @@ namespace EmployeeManagementApi.Controllers
                 return BadRequest("Employee last name cannot be empty.");
             }
 
-            bool added = _service.Add(employee);
+            bool added = await _service.AddAsync(employee);
 
             if (!added)
             {
@@ -48,22 +48,21 @@ namespace EmployeeManagementApi.Controllers
         }
 
         [HttpGet]
-        public IActionResult Get()
+        public async Task<IActionResult> Get()
         {
             _logger.LogInformation("GET employees endpoint called.");
 
-            return Ok(_service.GetAll());
+            var employees = await _service.GetAllAsync();
+
+            return Ok(employees);
         }
 
 
+
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
-            Employee? employee = _service.GetById(id);
-            //instead of using the following code in the controller, we can use the service to get the employee by ID
-            //Employee? employee = employees.FirstOrDefault(e => e.Id == id);
-
-
+            Employee? employee = await _service.GetByIdAsync(id);
 
             if (employee is null)
             {
@@ -74,9 +73,9 @@ namespace EmployeeManagementApi.Controllers
         }
 
         [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Employee updatedEmployee)
+        public async Task<IActionResult> Update(int id, [FromBody] Employee updatedEmployee)
         {
-            Employee? updated = _service.Update(id, updatedEmployee);
+            Employee? updated = await _service.UpdateAsync(id, updatedEmployee);
 
             if (updated is null)
             {
@@ -88,9 +87,9 @@ namespace EmployeeManagementApi.Controllers
 
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            bool deleted = _service.Delete(id);
+            bool deleted = await _service.DeleteAsync(id);
 
             if (!deleted)
             {
@@ -115,11 +114,11 @@ namespace EmployeeManagementApi.Controllers
 
 
         [HttpGet("search")]
-        public IActionResult Search(
+public async Task<IActionResult> Search(
             [FromQuery] string? name,
             [FromQuery] string? lastName)
         {
-            var results = _service.GetAll().AsEnumerable();
+            var results = (await _service.GetAllAsync()).AsEnumerable();
 
             if (!string.IsNullOrWhiteSpace(name))
             {
