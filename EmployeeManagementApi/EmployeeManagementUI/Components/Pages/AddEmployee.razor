@@ -1,0 +1,93 @@
+﻿@page "/add-employee"
+@rendermode InteractiveServer
+@using EmployeeManagementUI.Models
+
+<PageTitle>Add Employee</PageTitle>
+
+<div class="container py-5" style="max-width: 850px;">
+
+    <div class="mb-4">
+        <a href="/home" class="text-decoration-none">
+            &larr; Back to Dashboard
+        </a>
+
+        <h2 class="fw-bold mt-3">Add New Employee</h2>
+        <p class="text-secondary">
+            Enter employee details to create a new record.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5">
+
+            <h5 class="fw-semibold mb-1">Employee Information</h5>
+            <p class="text-secondary small mb-4">
+                Fill in the employee details below.
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Employee ID</label>
+                    <input type="number" class="form-control form-control-lg"
+                           @bind="employee.Id" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Employee Number</label>
+                    <input type="number" class="form-control form-control-lg"
+                           @bind="employee.Number" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">First Name</label>
+                    <input class="form-control form-control-lg"
+                           placeholder="Enter first name"
+                           @bind="employee.Name" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Last Name</label>
+                    <input class="form-control form-control-lg"
+                           placeholder="Enter last name"
+                           @bind="employee.LastName" />
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="/home" class="btn btn-outline-secondary px-4">
+                    Cancel
+                </a>
+
+                <button type="button"
+                        class="btn btn-primary px-4"
+                        @onclick="PreviewEmployee">
+                    Add Employee
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(message))
+            {
+                <div class="alert alert-success mt-4 mb-0">
+                    @message
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@code 
+{
+    private Employee employee = new Employee();
+    private string message = "";
+
+    private void PreviewEmployee()
+    {
+        message = $"Preview: {employee.Name} {employee.LastName} " +
+                  $"(ID: {employee.Id}, Number: {employee.Number})";
+    }
+}
