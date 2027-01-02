@@ -1,4 +1,5 @@
 ﻿@page "/home"
+@using EmployeeManagementUI.Models
 
 <PageTitle>Employee Dashboard</PageTitle>
 
@@ -27,18 +28,31 @@
             <th>Number</th>
         </tr>
     </thead>
+
     <tbody>
-        <tr>
-            <td>1</td>
-            <td>Emman</td>
-            <td>Lazo</td>
-            <td>09123456789</td>
-        </tr>
-        <tr>
-            <td>2</td>
-            <td>Rona Mae</td>
-            <td>Corcino</td>
-            <td>09123456789</td>
-        </tr>
-    </tbody>
+
+        @for (int i = 0; i < employees.Count; i++)
+        {
+            <tr>
+                <td>@employees[i].Id</td>
+                <td>@employees[i].Name</td>
+                <td>@employees[i].LastName</td>
+                <td>@employees[i].Number</td>
+            </tr>
+        } 
+        
+
+
+
+    </tbody>    
+
 </table>
+
+@code 
+{
+    private List<Employee> employees = new()
+    {
+    new Employee { Id = 1, Name = "Emman", LastName = "Lazo" , Number = 101},
+    new Employee { Id = 2, Name = "Rona Mae", LastName = "Corcino",Number = 404 }
+    };
+}   
